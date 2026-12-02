@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OptiWear - Personalized AI Wardrobe & Stylist</title>
+    <!-- Google Fonts for Editorial Fashion Aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --text-main: #2B2D42;
+            --text-muted: #6C757D;
+            --terracotta: #E07A5F;
+            --terracotta-hover: #D0694E;
+            --plum: #3D405B;
+            --sage: #81B29A;
+            --amber: #F2CC8F;
+            --sand-tint: #F4F1DE;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow-soft: 0 10px 30px rgba(61, 64, 91, 0.07);
+            --shadow-hover: 0 15px 35px rgba(224, 122, 95, 0.15);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ================= NAVIGATION BAR ================= */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(61, 64, 91, 0.08);
+        }
+
+        .nav-center-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--plum);
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--terracotta);
+        }
+
+        .brand-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--terracotta);
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+
+        .btn-signin {
+            background-color: var(--plum);
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-signin:hover {
+            background-color: var(--terracotta);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ================= LANDING PAGE SECTIONS ================= */
+        .page-view {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: 80px 8% 60px;
+            background: radial-gradient(circle at 50% 20%, rgba(242, 204, 143, 0.25) 0%, transparent 60%);
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            background: var(--sand-tint);
+            color: var(--plum);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(61, 64, 91, 0.1);
+        }
+
+        .hero-title {
+            font-size: 54px;
+            color: var(--plum);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            max-width: 680px;
+            margin: 0 auto 35px;
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .hero-cta {
+            background: var(--terracotta);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(224, 122, 95, 0.3);
+            transition: var(--transition);
+        }
+
+        .hero-cta:hover {
+            background: var(--terracotta-hover);
+            transform: translateY(-3px);
+        }
+
+        /* How it works alternating steps */
+        .how-it-works-section {
+            padding: 60px 8%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            color: var(--plum);
+            margin-bottom: 12px;
+        }
+
+        .step-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .step-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-number {
+            display: inline-block;
+            color: var(--terracotta);
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .step-content h3 {
+            font-size: 32px;
+            color: var(--plum);
+            margin-bottom: 16px;
+        }
+
+        .step-content p {
+            font-size: 17px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .step-image-card {
+            flex: 1;
+            height: 320px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 2px dashed rgba(224, 122, 95, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--sand-tint) 100%);
+        }
+
+        .step-image-card .card-icon {
+            font-size: 54px;
+            margin-bottom: 12px;
+        }
+
+        .step-image-card span {
+            font-weight: 600;
+            color: var(--plum);
+        }
+
+        /* About Us & Contact Section */
+        .content-box-section {
+            padding: 70px 8%;
+            background: var(--bg-card);
+            margin: 40px 6%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .about-card {
+            background: var(--sand-tint);
+            padding: 25px;
+            border-radius: var(--radius-md);
+        }
+
+        .about-card h4 {
+            color: var(--plum);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .contact-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            padding: 20px;
+            background: var(--bg-canvas);
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid rgba(61, 64, 91, 0.08);
+        }
+
+        /* ================= AUTHENTICATION MODAL ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(43, 45, 66, 0.6);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 460px;
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            position: relative;
+            animation: fadeInScale 0.3s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .auth-card h3 {
+            font-size: 28px;
+            color: var(--plum);
+            margin-bottom: 8px;
+        }
+
+        .auth-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .form-input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .form-input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--plum);
+        }
+
+        .form-input-group input, .form-input-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #D1D5DB;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .form-input-group input:focus, .form-input-group select:focus {
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.15);
+        }
+
+        /* ================= DASHBOARD WEB APP ================= */
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 20px 100px;
+        }
+
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0 25px;
+            border-bottom: 1px solid rgba(61, 64, 91, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .user-pill {
+            background: var(--sand-tint);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(224, 122, 95, 0.2);
+        }
+
+        /* Context Banner */
+        .context-banner {
+            background: linear-gradient(135deg, var(--plum), #2B2D42);
+            color: white;
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .weather-quick-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .weather-temp {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--amber);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(61, 64, 91, 0.06);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            color: var(--plum);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ================= MULTI-MONTH CALENDAR ================= */
+        .calendar-box {
+            background: var(--sand-tint);
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .cal-nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: var(--plum);
+            margin-bottom: 10px;
+        }
+
+        .cal-nav-btn {
+            background: white;
+            border: 1px solid rgba(61, 64, 91, 0.15);
+            border-radius: 6px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--plum);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .cal-nav-btn:hover {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .cal-day-header {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding-bottom: 4px;
+        }
+
+        .cal-day {
+            padding: 10px 4px;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cal-day:hover, .cal-day.active-day {
+            background: var(--terracotta);
+            color: white;
+            font-weight: bold;
+        }
+
+        .cal-day.has-schedule::after {
+            content: "•";
+            position: absolute;
+            bottom: 1px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #2E7D32;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .cal-schedule-pane {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(61, 64, 91, 0.1);
+            font-size: 14px;
+        }
+
+        .btn-schedule-action {
+            background: var(--plum);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .btn-schedule-action:hover {
+            background: var(--terracotta);
+        }
+
+        /* Bottom Floating Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 35px rgba(61, 64, 91, 0.2);
+            border-radius: 40px;
+            display: flex;
+            gap: 15px;
+            padding: 8px 18px;
+            z-index: 99;
+            border: 1px solid rgba(61, 64, 91, 0.08);
+        }
+
+        .b-nav-btn {
+            background: none;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--plum);
+            transition: var(--transition);
+        }
+
+        .b-nav-btn.active, .b-nav-btn:hover {
+            background: var(--terracotta);
+            color: white;
+        }
+
+        /* Outfits & Settings View */
+        .history-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 6px solid var(--sage);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .score-badge {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .upgrade-card {
+            background: linear-gradient(135deg, #FFF9EB, #FFF);
+            border: 2px dashed var(--amber);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 5%; }
+            .hero-title { font-size: 38px; }
+            .step-row, .step-row.reverse { flex-direction: column; gap: 30px; }
+            .step-image-card { width: 100%; height: 240px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .context-banner { flex-direction: column; text-align: center; gap: 15px; }
+            .bottom-nav { width: 90%; justify-content: space-around; }
+            .b-nav-btn span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar">
+        <div class="brand-logo" onclick="switchLandingTab('features')">OptiWear</div>
+        <div class="nav-center-links">
+            <span class="nav-link active" id="navFeatures" onclick="switchLandingTab('features')">Features</span>
+            <span class="nav-link" id="navAbout" onclick="switchLandingTab('about')">About Us</span>
+            <span class="nav-link" id="navContact" onclick="switchLandingTab('contact')">Contact Us</span>
+        </div>
+        <div>
+            <button class="btn-signin" id="authBtnNav" onclick="openAuthModal()">Sign In</button>
+        </div>
+    </nav>
+
+    <!-- ================= 1. LANDING PAGE VIEW ================= -->
+    <div id="landingView" class="page-view">
+        <div id="subTabFeatures">
+            <section class="hero-section">
+                <div class="hero-tagline">✨ The Future of Personal Wardrobe AI</div>
+                <h1 class="hero-title">Optimize What You Own.<br>Style <span>Intelligently</span> Every Day.</h1>
+                <p class="hero-desc">An intelligent wardrobe optimization system combining Computer Vision, Polyvore style embeddings, real-time weather feeds, and constraint optimization.</p>
+                <button class="hero-cta" onclick="openAuthModal()">Get Started with OptiWear</button>
+            </section>
+
+            <section class="how-it-works-section">
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                    <p>Designed to optimize your closet without buying new clothes.</p>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-row">
+                    <div class="step-content">
+                        <span class="step-number">Step 01 / Core Intelligence</span>
+                        <h3>Supervised Learning from Fashion Benchmarks</h3>
+                        <p>Our AI model trains on curated datasets like <strong>Polyvore Outfit Sets</strong> and <strong>DeepFashion</strong>. It learns real-world aesthetic compatibility, color balance, and style pairing rules directly from fashion stylists.</p>
+                    </div>
+                    <div class="step-image-card">
+                        <div class="card-icon">🧠👗</div>
+                        <span>[ DeepFashion & Polyvore Architecture ]</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-row reverse">
+                    <div class="step-content">
+                        <span class="step-number">Step 02 / Digital Wardrobe</span>
+                        <h3>Smart Registration (Photo or Text)</h3>
+                        <p>Click as many photos of your clothes as you like, or simply write brief descriptive prompts (e.g., <em>"Maroon linen casual shirt, dark blue slim jeans"</em>). Our OpenCV & NLP pipeline auto-detects colors, categories, and temperature comfort.</p>
+                    </div>
+                    <div class="step-image-card">
+                        <div class="card-icon">📸📝</div>
+                        <span>[ Wardrobe Upload & NLP Ingestion ]</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-row">
+                    <div class="step-content">
+                        <span class="step-number">Step 03 / Context Engine</span>
+                        <h3>Context-Aware AI Stylist</h3>
+                        <p>OptiWear hooks into your live IP location for accurate weather forecasts and checks your planned calendar events. Whether it's an 11 AM Formal Presentation or a cold evening date, it chooses the most weather-compliant fit.</p>
+                    </div>
+                    <div class="step-image-card">
+                        <div class="card-icon">🌦️📅</div>
+                        <span>[ Weather API & Calendar Sync ]</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-row reverse">
+                    <div class="step-content">
+                        <span class="step-number">Step 04 / Output & Optimization</span>
+                        <h3>Optimized Outfits & Stylist Upgrades</h3>
+                        <p>Receive your optimal Topwear + Bottomwear combination with a high compatibility score. Plus, get <strong>"Stylist Upgrades"</strong>: suggestions for missing versatile pieces that can elevate your existing wardrobe.</p>
+                    </div>
+                    <div class="step-image-card">
+                        <div class="card-icon">✨👔</div>
+                        <span>[ Recommended Outfit & Match Scores ]</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SUB-TAB: ABOUT US -->
+        <div id="subTabAbout" class="content-box-section hidden">
+            <h2 style="font-size: 36px; color: var(--plum); margin-bottom: 15px;">About OptiWear</h2>
+            <p style="font-size: 18px; color: var(--text-muted); line-height: 1.8;">
+                E-commerce clothing platforms are laser-focused on selling you new products, ignoring what you already own. <strong>OptiWear</strong> was conceived as a sustainable, personalized fashion-tech solution.
+            </p>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h4>🎯 The Mission</h4>
+                    <p>Eliminate decision fatigue and daily outfit stress by utilizing your owned clothing with mathematical optimization and computer vision.</p>
+                </div>
+                <div class="about-card">
+                    <h4>⚙️ The Core Tech</h4>
+                    <p>Built using OpenCV for dominant color extraction, Cosine Similarity for style compatibility, and Linear Programming logic to prevent outfit repetition.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB-TAB: CONTACT US -->
+        <div id="subTabContact" class="content-box-section hidden">
+            <h2 style="font-size: 36px; color: var(--plum); margin-bottom: 15px;">Contact Us</h2>
+            <p style="color: var(--text-muted);">Have questions or feedback about the OptiWear system? Reach out to us!</p>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <h4 style="color: var(--terracotta);">📧 Email</h4>
+                    <p>support@optiwear.ai<br>aditya_cs.aiml25@gla.ac.in</p>
+                </div>
+                <div class="contact-item">
+                    <h4 style="color: var(--terracotta);">📞 Phone</h4>
+                    <p>+91 98765 43210<br>Mon - Fri (9 AM - 6 PM)</p>
+                </div>
+                <div class="contact-item">
+                    <h4 style="color: var(--terracotta);">📍 Location</h4>
+                    <p>GLA University, Mathura<br>Uttar Pradesh, India</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 2. DIRECT AUTHENTICATION MODAL (NO OTP) ================= -->
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="auth-card">
+            <span class="close-modal" onclick="closeAuthModal()">&times;</span>
+            <div id="authStep1">
+                <h3>Welcome to OptiWear</h3>
+                <p>Sign in with your preferred profile to start styling.</p>
+
+                <div class="form-input-group">
+                    <label>Preferred Nickname</label>
+                    <input type="text" id="userNickname" placeholder="e.g., Aditya" value="Aditya">
+                </div>
+
+                <div class="form-input-group">
+                    <label>Official Email Address</label>
+                    <input type="email" id="userEmailInput" placeholder="e.g., aditya@gla.ac.in" value="aditya_cs.aiml25@gla.ac.in">
+                </div>
+
+                <div class="form-input-group">
+                    <label>Gender Preference</label>
+                    <select id="userGender">
+                        <option value="Male">Men's Styling</option>
+                        <option value="Female">Women's Styling</option>
+                        <option value="Unisex">Unisex / Neutral</option>
+                    </select>
+                </div>
+
+                <!-- Instant Direct Login (No OTP delay!) -->
+                <button class="hero-cta" style="width: 100%; margin-top: 10px;" onclick="directLoginWithoutOtp()">
+                    Enter OptiWear Studio 🚀
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 3. ACTUAL APP DASHBOARD VIEW ================= -->
+    <div id="dashboardView" class="page-view hidden">
+        <div class="dashboard-container">
+            <div class="dash-header">
+                <div>
+                    <h2 style="font-size: 28px; color: var(--plum);">OptiWear Studio</h2>
+                    <p style="color: var(--text-muted); font-size: 15px;">Your AI Stylist & Smart Closet</p>
+                </div>
+                <div class="user-pill">
+                    <span>👤</span> <span id="dashUserDisplay">Aditya</span>
+                </div>
+            </div>
+
+            <!-- TAB 1: HOME SECTION -->
+            <div id="dashTabHome">
+                <div class="context-banner">
+                    <div>
+                        <div style="font-size: 14px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8;">Live Context Feed</div>
+                        <h3 style="font-size: 24px; margin: 4px 0 8px;" id="dashCityDisplay">Detecting Live Atmosphere...</h3>
+                        <p style="font-size: 15px; opacity: 0.9;" id="dashSkyCondition">🌤️ Weather Feed Active</p>
+                    </div>
+                    <div class="weather-quick-info">
+                        <div class="weather-temp" id="dashTempDisplay">24°C</div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <!-- Outfit Generator Card (Single-Click Powered) -->
+                    <div class="feature-card">
+                        <h3>✨ AI Outfit Recommender</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Generate an outfit matching today's weather and occasion.</p>
+                        <div class="form-input-group">
+                            <label>Today's Occasion:</label>
+                            <select id="selectOccasion">
+                                <option value="Casual">Casual / College Lecture</option>
+                                <option value="Formal">Formal / Presentation & Interview</option>
+                                <option value="Party">Party / Evening Outing</option>
+                            </select>
+                        </div>
+                        <button class="hero-cta" style="width: 100%;" onclick="runRecommendation()">Generate Best Outfit</button>
+
+                        <div id="recommendationResult" class="hidden" style="margin-top: 20px; padding: 15px; background: var(--sand-tint); border-radius: var(--radius-md);">
+                            <div style="font-weight: bold; color: var(--terracotta); margin-bottom: 12px; text-align: center;">🎯 Selected Outfit:</div>
+                            
+                            <!-- Real-time Image Cards Row -->
+                            <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 15px;">
+                                <div id="cardTopImg" style="flex: 1; background: white; padding: 8px; border-radius: 8px; text-align: center; box-shadow: var(--shadow-soft);">
+                                    <img id="outfitTopImg" src="" style="width: 100%; height: 120px; object-fit: cover; border-radius: 6px; display: none; margin-bottom: 6px;">
+                                    <div id="resTop" style="font-size: 13px;">👕 --</div>
+                                </div>
+                                <div id="cardBottomImg" style="flex: 1; background: white; padding: 8px; border-radius: 8px; text-align: center; box-shadow: var(--shadow-soft);">
+                                    <img id="outfitBottomImg" src="" style="width: 100%; height: 120px; object-fit: cover; border-radius: 6px; display: none; margin-bottom: 6px;">
+                                    <div id="resBottom" style="font-size: 13px;">👖 --</div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-schedule-action" onclick="lockOutfitToCalendar()">📅 Lock this Outfit to Calendar Selected Date</button>
+                        </div>
+                    </div>
+
+                    <!-- Smart Registration: Photo / Text Ingestion -->
+                    <div class="feature-card">
+                        <h3>📸 Smart Registration</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 15px;">Add clothes via photo upload or natural text prompt.</p>
+                        <div class="form-input-group">
+                            <label>Natural Text Prompt (Describe color & style):</label>
+                            <input type="text" id="wardrobeTextInput" placeholder="e.g., white linen shirt olive green chinos navy blue polo">
+                        </div>
+                        <div class="form-input-group">
+                            <label>Or Upload Photo (OpenCV Analysis):</label>
+                            <input type="file" id="wardrobePhotoInput" accept="image/*" multiple>
+                        </div>
+                        <button class="btn-signin" style="width: 100%; border-radius: 8px;" onclick="addItemToWardrobe()">Save to My Wardrobe</button>
+                        <div id="addSuccessMsg" class="hidden" style="color: #2E7D32; font-weight: 600; margin-top: 10px;">✅ Saved!</div>
+                    </div>
+
+                    <!-- MULTI-MONTH WARDROBE CALENDAR -->
+                    <div class="feature-card">
+                        <h3>📅 Outfit Calendar</h3>
+                        <p style="color: var(--text-muted);">Navigate any month and schedule outfits to avoid repetition.</p>
+                        <div class="calendar-box">
+                            <div class="cal-nav-row">
+                                <button class="cal-nav-btn" onclick="prevMonth()">‹</button>
+                                <span id="calMonthYearLabel">December 2026</span>
+                                <button class="cal-nav-btn" onclick="nextMonth()">›</button>
+                            </div>
+                            <div class="calendar-grid">
+                                <div class="cal-day-header">Su</div>
+                                <div class="cal-day-header">Mo</div>
+                                <div class="cal-day-header">Tu</div>
+                                <div class="cal-day-header">We</div>
+                                <div class="cal-day-header">Th</div>
+                                <div class="cal-day-header">Fr</div>
+                                <div class="cal-day-header">Sa</div>
+                            </div>
+                            <div class="calendar-grid" id="calendarDaysGrid"></div>
+                        </div>
+
+                        <div class="cal-schedule-pane" id="calSchedulePane">
+                            <div style="font-weight: 600; color: var(--plum);" id="calPaneTitle">📌 Selected Day</div>
+                            <div id="calPaneDetails" style="color: var(--text-muted); margin-top: 4px;">No outfit locked for this date.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: OUTFITS & HISTORY -->
+            <div id="dashTabOutfits" class="hidden">
+                <h3 style="font-size: 26px; color: var(--plum); margin-bottom: 20px;">Your Styled Outfits & History</h3>
+                <div class="history-card">
+                    <div>
+                        <h4 style="font-size: 18px; color: var(--plum);">White Linen Shirt + Olive Green Chinos</h4>
+                        <p style="color: var(--text-muted); font-size: 14px;">Occasion: Casual • Weather: 24°C Mild</p>
+                    </div>
+                    <div class="score-badge">94% Style Match</div>
+                </div>
+                <div class="history-card">
+                    <div>
+                        <h4 style="font-size: 18px; color: var(--plum);">Navy Blue Polo + Black Trousers</h4>
+                        <p style="color: var(--text-muted); font-size: 14px;">Occasion: Formal Interview • Weather: 18°C Mild</p>
+                    </div>
+                    <div class="score-badge">98% Style Match</div>
+                </div>
+
+                <div class="upgrade-card">
+                    <h4 style="color: #B45309; font-size: 20px; margin-bottom: 8px;">🛍️ AI Stylist Upgrade: Missing Wardrobe Piece</h4>
+                    <p style="color: #78350F; font-size: 15px;">
+                        Based on your Polyvore style matrix, adding an <strong>Off-White Mandarin Collar Shirt</strong> would unlock 5 new compatible combinations with your existing Khaki and Black pants!
+                    </p>
+                </div>
+            </div>
+
+            <!-- TAB 3: SETTINGS -->
+            <div id="dashTabSettings" class="hidden">
+                <h3 style="font-size: 26px; color: var(--plum); margin-bottom: 20px;">Account & Preferences</h3>
+                <div class="feature-card" style="margin-bottom: 25px;">
+                    <h4 style="color: var(--plum); margin-bottom: 15px;">Personal Information</h4>
+                    <div class="form-input-group">
+                        <label>Display Nickname:</label>
+                        <input type="text" id="settNickname" value="Aditya">
+                    </div>
+                    <div class="form-input-group">
+                        <label>Official Email (Verified):</label>
+                        <input type="text" id="settEmailDisplay" value="aditya_cs.aiml25@gla.ac.in" disabled style="background: #F3F4F6;">
+                    </div>
+                </div>
+                <button class="btn-signin" onclick="alert('Profile Updated!')">Save Changes</button>
+            </div>
+        </div>
+
+        <!-- ================= BOTTOM NAVIGATION BAR ================= -->
+        <div class="bottom-nav">
+            <button class="b-nav-btn active" id="bHome" onclick="switchDashboardTab('home')">
+                <span>🏠</span> <span>Home</span>
+            </button>
+            <button class="b-nav-btn" id="bOutfits" onclick="switchDashboardTab('outfits')">
+                <span>👔</span> <span>Outfits</span>
+            </button>
+            <button class="b-nav-btn" id="bSettings" onclick="switchDashboardTab('settings')">
+                <span>⚙️</span> <span>Settings</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        const state = {
+            nickname: 'Aditya',
+            email: 'aditya_cs.aiml25@gla.ac.in',
+            currentYear: 2026,
+            currentMonth: 11, // December (0-indexed: 11 = Dec)
+            selectedDateStr: '2026-12-01',
+            currentOutfit: null,
+            calendarSchedule: {},
+            city: 'Palwal',
+            temp: 24,
+            condition: 'Clear Sky',
+            currentLandingTab: 'features',
+            currentDashTab: 'home'
+        };
+
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+
+        function switchLandingTab(tab) {
+            state.currentLandingTab = tab;
+            document.getElementById('navFeatures').classList.toggle('active', tab === 'features');
+            document.getElementById('navAbout').classList.toggle('active', tab === 'about');
+            document.getElementById('navContact').classList.toggle('active', tab === 'contact');
+
+            document.getElementById('subTabFeatures').classList.toggle('hidden', tab !== 'features');
+            document.getElementById('subTabAbout').classList.toggle('hidden', tab !== 'about');
+            document.getElementById('subTabContact').classList.toggle('hidden', tab !== 'contact');
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModal').classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+
+        // 🚀 DIRECT LOGIN (Instant Entry, No OTP blockage!)
+        function directLoginWithoutOtp() {
+            const name = document.getElementById('userNickname').value.trim() || 'Aditya';
+            const email = document.getElementById('userEmailInput').value.trim() || 'aditya@gla.ac.in';
+
+            state.nickname = name;
+            state.email = email;
+
+            closeAuthModal();
+            document.getElementById('landingView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+
+            document.getElementById('dashUserDisplay').innerText = state.nickname;
+            document.getElementById('settNickname').value = state.nickname;
+            document.getElementById('settEmailDisplay').value = state.email;
+            document.getElementById('authBtnNav').innerText = state.nickname;
+
+            // Start Live Location & Weather
+            fetchLiveAtmosphereWithFallback();
+            loadCalendarSchedule();
+        }
+
+        function switchDashboardTab(tab) {
+            state.currentDashTab = tab;
+            document.getElementById('bHome').classList.toggle('active', tab === 'home');
+            document.getElementById('bOutfits').classList.toggle('active', tab === 'outfits');
+            document.getElementById('bSettings').classList.toggle('active', tab === 'settings');
+
+            document.getElementById('dashTabHome').classList.toggle('hidden', tab !== 'home');
+            document.getElementById('dashTabOutfits').classList.toggle('hidden', tab !== 'outfits');
+            document.getElementById('dashTabSettings').classList.toggle('hidden', tab !== 'settings');
+        }
+
+        // 🌦️ BULLETPROOF WEATHER & LOCATION (Never gets stuck at --°C!)
+        async function fetchLiveAtmosphereWithFallback() {
+            const dashCity = document.getElementById('dashCityDisplay');
+            const dashTemp = document.getElementById('dashTempDisplay');
+            const dashCondition = document.getElementById('dashSkyCondition');
+
+            let resolved = false;
+
+            // Step 1: Try GPS with 2-second timeout
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(async (pos) => {
+                    resolved = true;
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    try {
+                        const res = await fetch('/api/get_weather_by_coords', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ latitude: lat, longitude: lon })
+                        });
+                        const data = await res.json();
+                        if (data.status === 'success') {
+                            updateWeatherUI(data.city, data.temp, data.condition);
+                        }
+                    } catch (e) {
+                        fetchFallbackWeather();
+                    }
+                }, (err) => {
+                    fetchFallbackWeather();
+                }, { timeout: 2000 });
+            }
+
+            // Step 2: Auto-fallback if browser GPS doesn't answer in 1.5 seconds
+            setTimeout(() => {
+                if (!resolved) {
+                    fetchFallbackWeather();
+                }
+            }, 1500);
+        }
+
+        async function fetchFallbackWeather() {
+            try {
+                // Open-Meteo direct call for Delhi/NCR coordinates (Lat: 28.14, Lon: 77.32 - Palwal/NCR region)
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=28.14&longitude=77.32&current_weather=true');
+                const data = await res.json();
+                const temp = Math.round(data.current_weather.temperature);
+                updateWeatherUI("Palwal, India", temp, "Pleasant Atmosphere");
+            } catch (e) {
+                updateWeatherUI("Palwal, India", 23, "Clear Sky");
+            }
+        }
+
+        function updateWeatherUI(city, temp, condition) {
+            state.city = city;
+            state.temp = temp;
+            state.condition = condition;
+
+            document.getElementById('dashCityDisplay').innerText = city.includes("India") ? city : `${city}, India`;
+            document.getElementById('dashTempDisplay').innerText = `${temp}°C`;
+            document.getElementById('dashSkyCondition').innerText = `🌤️ ${condition} • Live Atmospheric Feed`;
+        }
+
+        // 📸 SMART REGISTRATION (Supports BOTH Single Text & Multiple/Bulk Photo Uploads)
+        async function addItemToWardrobe() {
+            const textInput = document.getElementById('wardrobeTextInput').value.trim();
+            const photoInput = document.getElementById('wardrobePhotoInput');
+            const msg = document.getElementById('addSuccessMsg');
+
+            // CASE 1: Multiple Photos Upload (Bulk Processing)
+            if (photoInput.files && photoInput.files.length > 0) {
+                msg.classList.remove('hidden');
+                msg.innerHTML = ""; // Clear old messages
+                
+                const totalFiles = photoInput.files.length;
+                let successCount = 0;
+
+                for (let i = 0; i < totalFiles; i++) {
+                    const file = photoInput.files[i];
+                    const fileId = `file-upload-${i}`;
+                    
+                    msg.innerHTML += `<div id="${fileId}" style="margin-top: 4px; color: var(--plum);">⏳ Processing file ${i+1}/${totalFiles}: <strong>${file.name}</strong>...</div>`;
+                    
+                    const formData = new FormData();
+                    formData.append('photo', file);
+
+                    try {
+                        const res = await fetch('/api/upload_photo', {
+                            method: 'POST',
+                            body: formData
+                        });
+                        const data = await res.json();
+                        const statusEl = document.getElementById(fileId);
+
+                        if (data.status === 'success') {
+                            statusEl.innerHTML = `✅ OpenCV Detected: <strong>${data.item_name}</strong> registered!`;
+                            statusEl.style.color = "#2E7D32";
+                            successCount++;
+                        } else {
+                            statusEl.innerHTML = `❌ Error for ${file.name}: ${data.message}`;
+                            statusEl.style.color = "#D32F2F";
+                        }
+                    } catch (e) {
+                        const statusEl = document.getElementById(fileId);
+                        statusEl.innerHTML = `❌ Connection Error for ${file.name}`;
+                        statusEl.style.color = "#D32F2F";
+                    }
+                }
+
+                photoInput.value = ''; // Reset input
+                setTimeout(() => {
+                    msg.classList.add('hidden');
+                    msg.innerHTML = "";
+                }, 6000);
+                
+                return;
+            }
+
+            // CASE 2: Single Text Description
+            if (!textInput) {
+                alert("Please write a description OR select photo(s) to upload!");
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/add_item', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ description: textInput })
+                });
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    msg.innerText = `✅ Successfully Registered: ${textInput}!`;
+                    msg.classList.remove('hidden');
+                    document.getElementById('wardrobeTextInput').value = '';
+                    setTimeout(() => msg.classList.add('hidden'), 3500);
+                } else {
+                    alert("Registration Error: " + data.message);
+                }
+            } catch (err) {
+                alert("Backend server offline. Make sure python app.py is running!");
+            }
+        }
+
+        // ================= RECOMMENDATION ENGINE =================
+                // ================= RECOMMENDATION ENGINE (WITH REAL PHOTO CARDS) =================
+        async function runRecommendation() {
+            const occ = document.getElementById('selectOccasion').value;
+            const resBox = document.getElementById('recommendationResult');
+            const resTop = document.getElementById('resTop');
+            const resBottom = document.getElementById('resBottom');
+            const topImg = document.getElementById('outfitTopImg');
+            const bottomImg = document.getElementById('outfitBottomImg');
+
+            resBox.classList.remove('hidden');
+            resTop.innerHTML = '⏳ <em>Finding the optimal outfit match from your photos...</em>';
+            resBottom.innerHTML = '';
+            topImg.style.display = 'none';
+            bottomImg.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        occasion: occ, 
+                        temp: state.temp || 24
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    state.currentOutfit = { topwear: data.topwear, bottomwear: data.bottomwear, occasion: occ };
+                    
+                    resTop.innerHTML = `${data.topwear} <span class="score-badge" style="display:block; margin-top:6px;">${data.match_score} Match</span>`;
+                    resBottom.innerHTML = `${data.bottomwear}`;
+                    
+                    // Render Topwear Real Image
+                    if (data.top_image && data.top_image !== "nan" && data.top_image !== "") {
+                        topImg.src = data.top_image;
+                        topImg.style.display = 'block';
+                    } else {
+                        topImg.style.display = 'none';
+                    }
+                    
+                    // Render Bottomwear Real Image
+                    if (data.bottom_image && data.bottom_image !== "nan" && data.bottom_image !== "") {
+                        bottomImg.src = data.bottom_image;
+                        bottomImg.style.display = 'block';
+                    } else {
+                        bottomImg.style.display = 'none';
+                    }
+                } else {
+                    resTop.innerHTML = `⚠️ <strong>Notice:</strong> ${data.message}`;
+                    resBottom.innerHTML = '';
+                }
+            } catch (err) {
+                console.error("Recommendation Error:", err);
+                resTop.innerHTML = '❌ <em>Backend connection error. Ensure python app.py is running.</em>';
+                resBottom.innerHTML = '';
+            }
+        }
+
+
+        // ================= DYNAMIC MULTI-MONTH CALENDAR LOGIC =================
+        async function loadCalendarSchedule() {
+            try {
+                const res = await fetch('/api/calendar_schedule');
+                const data = await res.json();
+                if (data.status === 'success') {
+                    state.calendarSchedule = data.schedule || {};
+                }
+            } catch (e) {
+                console.log("Calendar schedule notice:", e);
+            }
+            renderDynamicCalendar();
+        }
+
+        function prevMonth() {
+            state.currentMonth--;
+            if (state.currentMonth < 0) {
+                state.currentMonth = 11;
+                state.currentYear--;
+            }
+            renderDynamicCalendar();
+        }
+
+        function nextMonth() {
+            state.currentMonth++;
+            if (state.currentMonth > 11) {
+                state.currentMonth = 0;
+                state.currentYear++;
+            }
+            renderDynamicCalendar();
+        }
+
+        function renderDynamicCalendar() {
+            const grid = document.getElementById('calendarDaysGrid');
+            const label = document.getElementById('calMonthYearLabel');
+            grid.innerHTML = '';
+
+            label.innerText = `${monthNames[state.currentMonth]} ${state.currentYear}`;
+
+            const firstDayIndex = new Date(state.currentYear, state.currentMonth, 1).getDay();
+            const totalDaysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+
+            // Blank filler days for alignment
+            for (let b = 0; b < firstDayIndex; b++) {
+                const blankEl = document.createElement('div');
+                blankEl.style.opacity = '0';
+                blankEl.innerText = '';
+                grid.appendChild(blankEl);
+            }
+
+            // Real Days of Current Month
+            for (let d = 1; d <= totalDaysInMonth; d++) {
+                const dateKey = `${state.currentYear}-${String(state.currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const dayEl = document.createElement('div');
+                dayEl.className = 'cal-day';
+                dayEl.innerText = d;
+
+                if (dateKey === state.selectedDateStr) {
+                    dayEl.classList.add('active-day');
+                }
+                if (state.calendarSchedule[dateKey]) {
+                    dayEl.classList.add('has-schedule');
+                }
+
+                dayEl.onclick = () => {
+                    state.selectedDateStr = dateKey;
+                    document.querySelectorAll('.cal-day').forEach(el => el.classList.remove('active-day'));
+                    dayEl.classList.add('active-day');
+                    updateCalendarPane(d, monthNames[state.currentMonth], state.currentYear, dateKey);
+                };
+
+                grid.appendChild(dayEl);
+            }
+
+            // Update details pane for current selection
+            const currDayNum = parseInt(state.selectedDateStr.split('-')[2]) || 1;
+            updateCalendarPane(currDayNum, monthNames[state.currentMonth], state.currentYear, state.selectedDateStr);
+        }
+
+        function updateCalendarPane(day, month, year, dateKey) {
+            const paneTitle = document.getElementById('calPaneTitle');
+            const paneDetails = document.getElementById('calPaneDetails');
+            paneTitle.innerHTML = `📌 ${month} ${day}, ${year} Plan`;
+
+            if (state.calendarSchedule[dateKey]) {
+                const item = state.calendarSchedule[dateKey];
+                paneDetails.innerHTML = `👕 <strong>Top:</strong> ${item.topwear}<br>👖 <strong>Bottom:</strong> ${item.bottomwear}<br><small style="color:var(--terracotta); font-weight:600;">Occasion: ${item.occasion} (Scheduled)</small>`;
+            } else {
+                paneDetails.innerHTML = `No outfit locked for this date yet.<br><small>Click "Generate Best Outfit" then lock it to this date!</small>`;
+            }
+        }
+
+        async function lockOutfitToCalendar() {
+            if (!state.currentOutfit) {
+                alert("Please click 'Generate Best Outfit' first before locking to calendar!");
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/calendar_schedule', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        day: state.selectedDateStr,
+                        topwear: state.currentOutfit.topwear,
+                        bottomwear: state.currentOutfit.bottomwear,
+                        occasion: state.currentOutfit.occasion
+                    })
+                });
+                const data = await res.json();
+
+                if (data.status === 'success') {
+                    alert(`✅ Successfully locked outfit for ${state.selectedDateStr}!`);
+                    state.calendarSchedule = data.schedule;
+                    renderDynamicCalendar();
+                }
+            } catch (e) {
+                alert("Failed to save schedule.");
+            }
+        }
+    </script>
+</body>
+</html>
