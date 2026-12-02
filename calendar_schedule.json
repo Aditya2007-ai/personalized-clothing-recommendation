@@ -1,0 +1,20 @@
+{
+  "29": {
+    "topwear": "Red Shirt",
+    "bottomwear": "Blue Pant",
+    "occasion": "Casual",
+    "date_label": "Nov 29, 2026"
+  },
+  "30": {
+    "topwear": "Navy Blue Shirt",
+    "bottomwear": "Navy Blue Pants",
+    "occasion": "Casual",
+    "date_label": "Nov 30, 2026"
+  },
+  "2026-12-01": {
+    "topwear": "Grey Cotton Shirt",
+    "bottomwear": "Grey Denim Jeans",
+    "occasion": "Casual",
+    "date_label": "Nov 2026-12-01, 2026"
+  }
+}
