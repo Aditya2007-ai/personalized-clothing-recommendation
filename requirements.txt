@@ -1,11 +1,8 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
 flask
 flask-cors
 pandas
 numpy
 opencv-python-headless
-sentence-transformers
 scikit-learn
 requests
 gunicorn
